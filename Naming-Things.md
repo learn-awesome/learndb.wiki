@@ -1,14 +1,14 @@
 Names (for topics or people) are very useful as identifiers but are not quite as simple as we programmers would like.
 
-- To have name acts as identifiers, we want them to be URL-safe, Hashtaggable, preferably unique, and case-insensitive.
-- But real-world human-readable names require case-preservation (eg: "AT&T") and special characters (eg: "C++ 20").
+- To have name acts as identifiers, we want them to be URL-safe, Hashtaggable, preferably unique, and case-insensitive (when using English/Latin characters).
+- But real-world human-readable names require case-preservation (eg: "AT&T") and special characters (eg: "C++ 20"). Sometimes they use non-Latin characters or even emojis.
 
 This is how others have attempted solving this:
 
-- Wikipedia uses escape characters that make names/identifiers hard to manually type. Eg: `https://en.wikipedia.org/wiki/Zorn%27s_lemma` or `https://en.wikipedia.org/wiki/C%2B%2B`
-- Usenet groups used [a custom naming scheme](https://news.novabbs.org/usenet/article-flat.php?id=34&group=news.announce.newgroups#34) with short names with periods and hyphens.
+- Wikipedia uses URL escape codes that make names/identifiers hard to manually write. Eg: `Zorn%27s_lemma` or `C%2B%2B`
+- Usenet groups used [a custom naming scheme](https://news.novabbs.org/usenet/article-flat.php?id=34&group=news.announce.newgroups#34) with short names with some special characters allowed.
 
-This is why, currently our Topic and People schema have two attributes: `name` (unique, URL-safe identifier) and `hname` (case-preserving, human-preferable, duplicate-allowing names with special characters).
+Currently our Topic and People schema have two attributes: `name` (unique, URL-safe identifier) and `hname` (case-preserving, human-preferable, duplicate-allowing names with special characters).
 
 Another problem of disambiguation arises because the real-world relationships between things and names can be many-to-many.
 
@@ -29,6 +29,8 @@ Then there are the issues of taxonomy which, in our case, applies to naming of t
   - What happens when topics get merged or retired?
   - Is the parent-child relationship an "is-a" relationship (like `nations/india`) or an "includes" relationship (like `math/algebra`)?
   - Should we use period as the separator or slash?
+  - What if a topic belongs under two separate parent topics, eg: `statistics.machine_learning` as well as `computer_science.machine_learning`? Will we need symlinks for our topic hierarchy?
 
 [Newsgroups](https://www.big-8.org/wiki/Big-8_Usenet_hierarchies) are quite nice, but the taxonomy is not granular enough for us to build a universal knowledge graph. For eg: there is [no name yet](https://news.novabbs.org/usenet/article-flat.php?id=34&group=news.announce.newgroups#34) for quadratic equations. Also, everything other than Big-8 (comp, humanities, misc, news, rec, sci, soc, and talk) is shoved into the alt.* hierarchy (the historical reason for that is European networks did not want to pay for groups like religion or racism).
 
+In a hierarchy, often we would like to preserve a sort-order which is not alphabetic (for eg: chapter names in a book). This can be achieved with names like `100-physics`, `200-chemistry`, `300-biology` etc. However, this quickly becomes unwieldy (eg: `100-math.400-algebra.200-polynomials`). This is why we keep a separate `rank` attribute for topics which is not part of the `name` itself.
