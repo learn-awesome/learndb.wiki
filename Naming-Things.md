@@ -1,6 +1,6 @@
-Names (for topics or people) are very useful as identifiers but are quite as simple as we programmers would have liked.
+Names (for topics or people) are very useful as identifiers but are not quite as simple as we programmers would like.
 
-- To have name acts as identifiers, we want them to be URL-safe, hashtaggable, ideally unique, and case-insensitive.
+- To have name acts as identifiers, we want them to be URL-safe, Hashtaggable, preferably unique, and case-insensitive.
 - But real-world human-readable names require case-preservation (eg: "AT&T") and special characters (eg: "C++ 20").
 
 This is how others have attempted solving this:
@@ -21,7 +21,7 @@ Then there are other issues with human-recognizable names:
 - Who assigns and maintains these names and what are their incentives?
 - 
 
-Then there are the issues of taxonomy which, in our case, applies to Topics. The simplest taxonomy is a hierarchy (eg: `comp.lang.python`). We currently keep a "parent" attribute in Topic scheme. But this too makes many assumptions:
+Then there are the issues of taxonomy which, in our case, applies to naming of topics or concepts, but not to naming of people. The simplest taxonomy is a hierarchy (eg: `comp.lang.python`). We currently keep a "parent" attribute in Topic scheme. But this too makes many assumptions:
 
 - Should topic names always fully-specified like `math.algebra.quadratics` or just `quadratics`? This affects brevity and ease of use v/s uniqueness and disambiguation.
 - Taxonomy maintenance, even for a hierarchy, is not easy:
@@ -29,3 +29,6 @@ Then there are the issues of taxonomy which, in our case, applies to Topics. The
   - What happens when topics get merged or retired?
   - Is the parent-child relationship an "is-a" relationship (like `nations/india`) or an "includes" relationship (like `math/algebra`)?
   - Should we use period as the separator or slash?
+
+[Newsgroups](https://www.big-8.org/wiki/Big-8_Usenet_hierarchies) are quite nice, but the taxonomy is not granular enough for us to build a universal knowledge graph. For eg: there is [no name yet](https://news.novabbs.org/usenet/article-flat.php?id=34&group=news.announce.newgroups#34) for quadratic equations. Also, everything other than Big-8 (comp, humanities, misc, news, rec, sci, soc, and talk) is shoved into the alt.* hierarchy (the historical reason for that is European networks did not want to pay for groups like religion or racism).
+
