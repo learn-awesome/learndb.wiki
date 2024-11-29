@@ -1,20 +1,20 @@
 Names (for topics or people) are very useful as identifiers but are not quite as simple as we programmers would like.
 
-- To have name acts as identifiers, we want them to be URL-safe, Hashtaggable, preferably unique, and case-insensitive (when using English/Latin characters).
+- To have names act as identifiers, we want them to be URL-safe, Hashtaggable, preferably unique, and case-insensitive (when using English/Latin characters).
 - But real-world human-readable names require case-preservation (eg: "AT&T") and special characters (eg: "C++ 20"). Sometimes they use non-Latin characters or even emojis.
 
-This is how others have attempted solving this:
+This is how others have attempted to solve this:
 
-- Wikipedia uses URL escape codes that make names/identifiers hard to manually write. Eg: `Zorn%27s_lemma` or `C%2B%2B`
+- Wikipedia uses URL escape codes that make names/identifiers hard to manually write. Eg: `Zorn%27s_lemma` or `C%2B%2B` (for "C++")
 - Usenet groups used [a custom naming scheme](https://news.novabbs.org/usenet/article-flat.php?id=34&group=news.announce.newgroups#34) with short names with some special characters allowed.
 
-Currently our Topic and People schema have two attributes: `name` (unique, URL-safe identifier) and `hname` (case-preserving, human-preferable, duplicate-allowing names with special characters).
+Currently our Topic and People schema have two attributes: `name` (unique, lowercase, URL-safe identifier) and `hname` (case-preserving, human-preferable, duplicate-allowing names with special characters).
 
 Another problem of disambiguation arises because the real-world relationships between things and names can be many-to-many.
 
 - Some things have more than one names.
-- Some things have no well-defined name and may require an entire phrase to communicate.
-- Some names refer to more than one things.
+- Some things have no well-defined name and may require an entire phrase to indicate. For example, libraries identify the subject of "research in the cure of tuberculosis of lungs by x-ray conducted in India in 1950" with the identifier "Medicine,Lungs;Tuberculosis:Treatment;X-ray:Research.India'1950" when using the Colon Classification System.
+- Some names refer to more than one things. See how big a variety of things are named [Lua on Wikipedia](https://en.wikipedia.org/wiki/Lua).
 
 Then there are other issues with human-recognizable names:
 - How to support multiple languages and scripts/alphabets/characters?
