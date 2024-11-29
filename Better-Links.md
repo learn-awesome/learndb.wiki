@@ -1,4 +1,4 @@
-This is part of [my notes](https://github.com/learn-awesome/learndb/wiki) attempt to build the domain model of [humanity's universal learning map](https://github.com/learn-awesome/learndb) using first principles:
+This is part of [my notes](https://github.com/learn-awesome/learndb/wiki) as I attempt to build the domain model of [humanity's universal learning map](https://github.com/learn-awesome/learndb) using first principles:
 
 - [Naming Things](Naming-Things) (Topics and People)
 - [Better Links/URLs](Better-Links)
