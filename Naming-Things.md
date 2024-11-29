@@ -10,7 +10,7 @@ This is [part of my notes](..) trying to build the domain model of [humanity's u
 
 Names (for topics or people) are very useful as identifiers but are not quite as simple as we programmers would like.
 
-- To have names act as identifiers, we want them to be URL-safe, Hashtaggable, preferably unique, and case-insensitive (when using English/Latin characters).
+- To have names act as identifiers, we want them to be URL-safe, hashtaggable for mentions, preferably unique, and case-insensitive (when using English/Latin characters).
 - But real-world human-readable names require case-preservation (eg: "AT&T") and special characters (eg: "C++ 20"). Sometimes they use non-Latin characters or even emojis.
 
 This is how others have attempted to solve this:
@@ -22,7 +22,7 @@ Currently our Topic and People schema have two attributes: `name` (unique, lower
 
 Another problem of disambiguation arises because the real-world relationships between things and names can be many-to-many.
 
-- Some things have more than one names.
+- Some things have more than one names: _Soccer_ vs _Football_, _Graph_ vs _Network_.
 - Some things have no well-defined name and may require an entire phrase to indicate. For example, libraries identify the subject of "research in the cure of tuberculosis of lungs by x-ray conducted in India in 1950" with the identifier "Medicine,Lungs;Tuberculosis:Treatment;X-ray:Research.India'1950" when using the Colon Classification System.
 - Some names refer to more than one things. See how big a variety of things are named [Lua on Wikipedia](https://en.wikipedia.org/wiki/Lua).
 
