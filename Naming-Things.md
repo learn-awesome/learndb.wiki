@@ -22,7 +22,7 @@ Currently our Topic and People schema have two attributes: `name` (unique, lower
 
 Another problem of disambiguation arises because the real-world relationships between things and names can be many-to-many.
 
-- Some things have more than one names: _Soccer_ vs _Football_, _Graph_ vs _Network_ or [🤔 vs _Thought_](https://en.wikipedia.org/w/index.php?title=%F0%9F%A4%94&redirect=no)?
+- Some things have more than one names: _Soccer_ vs _Football_, _Graph_ vs _Network_. Emojis which are pictures as characters make this even more complex. Did you know that [https://en.wikipedia.org/wiki/🤔 redirects to https://en.wikipedia.org/wiki/Thought](https://en.wikipedia.org/wiki/🤔)?
 - Some things have no well-defined name and may require an entire phrase to indicate. For example, libraries identify the subject of "research in the cure of tuberculosis of lungs by x-ray conducted in India in 1950" with the identifier "Medicine,Lungs;Tuberculosis:Treatment;X-ray:Research.India'1950" when using the Colon Classification System.
 - Some names refer to more than one things. See how big a variety of things are named [Lua on Wikipedia](https://en.wikipedia.org/wiki/Lua).
 
