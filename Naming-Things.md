@@ -1,3 +1,13 @@
+This is [part of my notes](..) trying to build the domain model of [humanity's universal learning map](https://github.com/learn-awesome/learndb) with first principles:
+
+- [Naming Things](Naming-Things) (Topics and People)
+- [Better Links/URLs](Better-Links)
+- Learning Resources, i.e. [Items](Items)
+
+
+***
+
+
 Names (for topics or people) are very useful as identifiers but are not quite as simple as we programmers would like.
 
 - To have names act as identifiers, we want them to be URL-safe, Hashtaggable, preferably unique, and case-insensitive (when using English/Latin characters).
