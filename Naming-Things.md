@@ -8,10 +8,12 @@ This is part of [my notes](https://github.com/learn-awesome/learndb/wiki) as I a
 ***
 
 
-Names (in our case, names of topics or people) are very useful as identifiers but are not quite as simple as we programmers would like.
+Names (in our case, names of _topics_ like "quantum physics" or "C++" and of _people_/_orgs_ like "Bill Gates" or "Hacker News") are very useful as identifiers because humans can recognize them quickly as well as type them manually (a search field with autocomplete might not be available in all contexts).
+
+But names which also work as identifiers are not quite as simple as we programmers would like.
 
 - To have names act as identifiers, we want them to be URL-safe, hashtaggable for mentions, preferably unique, and case-insensitive (when using English/Latin characters).
-- But real-world human-readable names require case-preservation (eg: "AT&T") and special characters (eg: "C++ 20"). Sometimes they use non-Latin characters or even emojis.
+- But real-world human-readable names require case-preservation (eg: "AT&T") and special characters (eg: "C++ 20"). Sometimes they use non-Latin characters or emojis. After all, "😂" should itself be a topic in a learning map that claims to encompass all human knowledge.
 
 This is how others have attempted to solve this:
 
@@ -47,6 +49,6 @@ Then there are the issues of taxonomy which, in our case, applies to naming of t
 
 In a hierarchy, often we would like to preserve a sort-order (for eg: chapter names in a book). This can be achieved with names like `100-physics`, `200-chemistry`, `300-biology` etc. However, this quickly becomes unwieldy (eg: `100-math.400-algebra.200-polynomials`). This is why I decided to keep a separate `rank` attribute for topics which is not part of the topic's `name` itself.
 
-This leads me to defining a Topic as: `(name, hname, parent, rank)` and People (Creators) as `(name, hname, links[])`.
+All of this, led me to defining the Topic schema as: `(name, hname, parent, rank)` and People (Creators) schema as `(name, hname, links[])`.
 
-Next, we have got to deal with the [problem of links](Better-Links) as I don't find URLs as good enough.
+Next, we have got to deal with the [problem of links](Better-Links) as I don't find plain URLs good enough.
