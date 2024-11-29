@@ -1,3 +1,15 @@
+This is part of [my notes](https://github.com/learn-awesome/learndb/wiki) attempt to build the domain model of [humanity's universal learning map](https://github.com/learn-awesome/learndb) using first principles:
+
+- [Naming Things](Naming-Things) (Topics and People)
+- [Better Links/URLs](Better-Links)
+- Learning Resources, i.e. [Items](Items)
+
+
+***
+
+
+I wrote about the [problem of names](Naming-Things). Next, let's deal with links or URLs.
+
 An Item (a learning resource) needs to includes links to multiple artifacts. But I do not find plain HTTP URLs adequate. We need links to do more for us:
 
 - A link should indicate the learning media type (eg: _book_/_course_/_video_/_game_/_meetup_ etc)
