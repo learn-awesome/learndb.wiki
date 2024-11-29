@@ -8,6 +8,8 @@ This is part of [my notes](https://github.com/learn-awesome/learndb/wiki) as I a
 ***
 
 
+# The Naming Problem
+
 Names (in our case, names of _topics_ like "quantum physics" or "C++" and of _people_/_orgs_ like "Bill Gates" or "Hacker News") are very useful as identifiers because humans can recognize them quickly as well as type them manually (a search field with autocomplete might not be available in all contexts).
 
 But names which also work as identifiers are not quite as simple as we programmers would like.
@@ -22,17 +24,21 @@ This is how others have attempted to solve this:
 
 Currently, our Topic and People schema have two attributes: `name` (unique, lowercase, URL-safe identifier) and `hname` (case-preserving, human-preferable, duplicate-allowing names with special characters).
 
-Another problem of disambiguation arises because the real-world relationships between things and names can be many-to-many.
+## The Disambiguation Problem
+
+This arises because the real-world relationships between things and names are many-to-many.
 
 - Some things have more than one names: _Soccer_ vs _Football_, _Graph_ vs _Network_. Emojis, which are pictures as characters, make this even more complex. Did you know that [https://en.wikipedia.org/wiki/🤔 redirects to https://en.wikipedia.org/wiki/Thought](https://en.wikipedia.org/wiki/🤔)?
-- Some things have no well-defined name and may require an entire phrase to indicate. For example, libraries identify the subject of "research in the cure of tuberculosis of lungs by x-ray conducted in India in 1950" with the identifier "Medicine,Lungs;Tuberculosis:Treatment;X-ray:Research.India'1950" when using the Colon Classification System.
-- Some names refer to more than one things. See how big a variety of things are named [Lua on Wikipedia](https://en.wikipedia.org/wiki/Lua).
+- Some things have no well-defined name and may require an entire phrase to indicate. For example, libraries identify the subject of "Research in the cure of tuberculosis of lungs by x-ray conducted in India in 1950" with the identifier "Medicine,Lungs;Tuberculosis:Treatment;X-ray:Research.India'1950" when using the [Colon Classification System](https://en.wikipedia.org/wiki/Colon_classification).
+- Some names refer to more than one things. See how big a variety of things are named ["Lua" on Wikipedia](https://en.wikipedia.org/wiki/Lua).
 
-Then there are other issues with human-recognizable names:
+## Other challenges with human-recognizable names:
+
 - Should we support multiple languages and scripts/characters/math symbols?
   - For now, we are taking the easy way out and limiting ourselves to building this knowledge map in English only.
 - Who assigns and maintains these names and what are their incentives? 
 
+## The Taxonomy Problem
 
 Then there are the issues of taxonomy which, in our case, applies to naming of topics or concepts, but not to naming of people. The simplest taxonomy is a hierarchy (eg: `comp.lang.python`). We currently keep a "parent" attribute in Topic scheme. But this too makes many assumptions:
 
@@ -47,8 +53,12 @@ Then there are the issues of taxonomy which, in our case, applies to naming of t
 
 [Newsgroups's approach to naming topics](https://www.big-8.org/wiki/Big-8_Usenet_hierarchies) is quite nice, but the taxonomy is not big or granular enough for us to build a universal knowledge map. For eg: there is [no name yet](https://news.novabbs.org/usenet/article-flat.php?id=34&group=news.announce.newgroups#34) for quadratic equations. Also, everything other than the Big-8 (_comp_, _humanities_, _misc_, _news_, _rec_, _sci_, _soc_, and _talk_) gets shoved into the _alt_ hierarchy (btw, the historical reason for that is European networks did not want to pay for groups about religion or racism).
 
+## The Sorting Problem
+
 In a hierarchy, often we would like to preserve a sort-order (for eg: chapter names in a book). This can be achieved with names like `100-physics`, `200-chemistry`, `300-biology` etc. However, this quickly becomes unwieldy (eg: `100-math.400-algebra.200-polynomials`). This is why I decided to keep a separate `rank` attribute for topics which is not part of the topic's `name` itself.
 
-All of this, led me to defining the Topic schema as: `(name, hname, parent, rank)` and People (Creators) schema as `(name, hname, links[])`.
+***
+
+All of this, led me to defining the Topic schema (for now) as: `(name, hname, parent, rank)` and People (Creators) schema as `(name, hname, links[])`.
 
 Next, we have got to deal with the [problem of links](Better-Links) as I don't find plain URLs good enough.
