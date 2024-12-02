@@ -10,7 +10,7 @@ This is part of [my notes](https://github.com/learn-awesome/learndb/wiki) as I a
 
 # The Naming Problem
 
-Names (in our case, names of _topics_ like "quantum physics" or "C++" and of _people_/_orgs_ like "Bill Gates" or "Hacker News") are very useful as identifiers because humans can recognize them quickly as well as type them manually (a search field with autocomplete might not be available in all contexts).
+Names (in our case, names of _topics_ like "quantum physics" or "C++" and of _people_/_orgs_ like "Bill Gates" or "Hacker News") are very useful as identifiers because humans can recognize them quickly as well as type them manually (a search field with autocomplete might not be available in all contexts). We also need to identifiers to establish links. For example, I would like to have `["comp.lang", "comp.lang.python"]` instead of  `[{id: 16534, name: "lang"}, {id: 27654, name: "python", parent: 16534}]`
 
 But names which also work as identifiers are not quite as simple as we programmers would like.
 
