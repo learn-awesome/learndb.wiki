@@ -1,6 +1,6 @@
 For us, Items represent learning resources in somewhat abstract way. They represent a specific set of ideas - without limiting to a specific artifact.
 
-For example, the item ["Sapiens"](https://skilltree.worldclass.quest/#/item/e32a86d290a7) is a single `item` that is available in multiple artifacts/formats: a book you can buy, a podcast you can listen to, a video you can watch, a summary you can read etc. When I want to lookup my friend's review for _Sapiens_, I don't care which format they chose.
+For example, the item ["Sapiens"](https://skilltree.worldclass.quest/#/item/e32a86d290a7) is a single `item` that is available in multiple artifacts/formats: a book you can buy, a podcast you can listen to, a video you can watch, a summary you can read etc. When I want to lookup my friend's review for _Sapiens_, I don't care which format they had consumed it in.
 
 Any book catalog runs into this problem because they need to track various editions of the same book. OpenLibrary for example distinguishes between ["Works" and "Editions"](https://openlibrary.org/works/OL17075811W/Sapiens).
 
