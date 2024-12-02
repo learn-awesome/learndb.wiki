@@ -28,15 +28,16 @@ Currently, our Topic and People schema have two attributes: `name` (unique, lowe
 
 This arises because the real-world relationships between things and names are many-to-many.
 
-- Some things have more than one names: _Soccer_ vs _Football_, _Graph_ vs _Network_. Emojis, which are pictures as characters, make this even more complex. Did you know that [https://en.wikipedia.org/wiki/🤔 redirects to https://en.wikipedia.org/wiki/Thought](https://en.wikipedia.org/wiki/🤔)?
-- Some things have no well-defined name and may require an entire phrase to indicate. For example, libraries identify the subject of "Research in the cure of tuberculosis of lungs by x-ray conducted in India in 1950" with the identifier "Medicine,Lungs;Tuberculosis:Treatment;X-ray:Research.India'1950" when using the [Colon Classification System](https://en.wikipedia.org/wiki/Colon_classification).
+- Some things have more than one names: _Soccer_ vs _Football_, _Graph_ vs _Network_. Emojis, which are pictures as characters, make this even more complex. Did you know that [https://en.wikipedia.org/wiki/🤔](https://en.wikipedia.org/wiki/🤔) redirects to `https://en.wikipedia.org/wiki/Thought`?
+- Some things have no well-defined name and may require an entire phrase to indicate. For example, libraries which use the [Colon Classification System](https://en.wikipedia.org/wiki/Colon_classification), identify the subject of "Research in the cure of tuberculosis of lungs by x-ray conducted in India in 1950" with the identifier "Medicine,Lungs;Tuberculosis:Treatment;X-ray:Research.India'1950".
 - Some names refer to more than one things. See how big a variety of things are named ["Lua" on Wikipedia](https://en.wikipedia.org/wiki/Lua).
 
 ## Other challenges with human-recognizable names:
 
 - Should we support multiple languages and scripts/characters/math symbols?
-  - For now, we are taking the easy way out and limiting ourselves to building this knowledge map in English only.
+  - For learndb, I am taking the easy way out and limiting to building this knowledge map in English only.
 - Who assigns and maintains these names and what are their incentives? 
+  - If names are modeled as property rights (eg: DNS or ENS or social media handles), it opens a pandora's box of problems and would be completely inappropriate for naming topics and subjects since they are a common good.
 
 ## The Taxonomy Problem
 
