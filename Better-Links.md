@@ -10,7 +10,7 @@ This is part of [my notes](https://github.com/learn-awesome/learndb/wiki) as I a
 
 I wrote about the [problem of names](Naming-Things). Next, let's deal with links or URLs.
 
-An Item (a learning resource) needs to includes links to multiple artifacts. But I do not find plain HTTP URLs adequate. We need links to do more for us:
+An [Items](Item) (a learning resource) needs to includes links to multiple artifacts. But I do not find plain HTTP URLs adequate. We need links to do more for us:
 
 - A link should indicate the learning media type (eg: _book_/_course_/_video_/_game_/_meetup_ etc)
 - A link should be (optionally) durable. It should include the artifact's content-hash (eg: IPFS or MD5) for integrity checks and fetch from alternate sources (like SciHub or IPFS or Libgen or Wayback Machine) 
