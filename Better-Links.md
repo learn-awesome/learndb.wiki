@@ -13,12 +13,13 @@ I wrote about the [problem of names](Naming-Things). Next, let's deal with links
 An Item (a learning resource) needs to includes links to multiple artifacts. But I do not find plain HTTP URLs adequate. We need links to do more for us:
 
 - A link should indicate the learning media type (eg: _book_/_course_/_video_/_game_/_meetup_ etc)
-- A link should optionally include the artifact's content-hash (eg: IPFS or MD5) for integrity checks and alternate fetch (like SciHub or IPFS or Libgen or Wayback Machine) 
+- A link should be (optionally) durable. It should include the artifact's content-hash (eg: IPFS or MD5) for integrity checks and fetch from alternate sources (like SciHub or IPFS or Libgen or Wayback Machine) 
 - Link should optionally indicate the target's open-access or user-friendliness: 
     - Does it require login or signup?
     - Does it require a payment?
     - Does it require enabling ads?
+    - Does it require Javascript?
 
 And despite all the above, we want the links to be web-compatible. We don't want to invent new protocols or URI-schemes like `at://` or `ipfs://`.
 
-The easiest solution here seems to be similar to what WaybackMachine does.
+The easiest solution here seems to be similar to what WaybackMachine does. For example: `http://web.archive.org/web/20231001153728/https://learnawesome.org/`
