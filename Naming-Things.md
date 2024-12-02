@@ -54,6 +54,12 @@ Then there are the issues of taxonomy which, in our case, applies to naming of t
 
 [Newsgroups's approach to naming topics](https://www.big-8.org/wiki/Big-8_Usenet_hierarchies) is quite nice, but the taxonomy is not big or granular enough for us to build a universal knowledge map. For eg: there is [no name yet](https://news.novabbs.org/usenet/article-flat.php?id=34&group=news.announce.newgroups#34) for quadratic equations. Also, everything other than the Big-8 (_comp_, _humanities_, _misc_, _news_, _rec_, _sci_, _soc_, and _talk_) gets shoved into the _alt_ hierarchy (btw, the historical reason for that is European networks did not want to pay for groups about religion or racism).
 
+## Semantic Search problem
+
+Once you have named things, traditional search can do fuzzy matching or keyword-based search. But in this age of large language models, we should also be able to search for things in the semantic space. If I don't know the name `icosahedron`, the search query `octahedron` should be able to find this among one of the top similar results.
+
+This is technically feasible. Mistral's 1024-dimension embeddings when binary quantized, would take 172 chars (in Base58). But it seems too early to build this in names. Embedding vectors are model-specific, so we may not want to standardize a specific model too early. Leaving this out of scope for now.
+
 ## The Sorting Problem
 
 In a hierarchy, often we would like to preserve a sort-order (for eg: chapter names in a book). This can be achieved with names like `100-physics`, `200-chemistry`, `300-biology` etc. However, this quickly becomes unwieldy (eg: `100-math.400-algebra.200-polynomials`). This is why I decided to keep a separate `rank` attribute for topics which is not part of the topic's `name` itself.
